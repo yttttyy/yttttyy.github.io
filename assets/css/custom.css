@@ -389,3 +389,401 @@ main li a:hover {
 .services .services-table td:last-child {
   color: var(--accent-2);
 }
+
+/* =========================================================
+   LW10 - Skill progress module (progress.html)
+   ========================================================= */
+.progress-module {
+  --planned-color: #94a3b8;   /* gray-blue */
+  --doing-color: #38bdf8;     /* light blue */
+  --done-color: #2dd4bf;      /* teal */
+}
+
+.progress-module h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.progress-module .stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+.progress-module .stat-value {
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+  color: var(--heading-color);
+}
+
+/* Shared card look for the three blocks */
+.progress-overview,
+.progress-statistics,
+.kanban-column {
+  background: var(--surface-color);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- XP, level and rank: Grid ---- */
+.progress-overview {
+  display: grid;
+  grid-template-columns: 1fr 3fr;   /* profile | three tiles */
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.progress-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-profile span {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+.progress-avatar {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #06222e;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+}
+
+.progress-stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(19, 135, 193, 0.12);
+  border: 1px solid rgba(19, 135, 193, 0.3);
+}
+
+.stat-tile > i,
+.statistic > i {
+  font-size: 1.5rem;
+  color: var(--accent-2);
+}
+
+/* XP progress bar takes the full width of the grid */
+.xp-progress {
+  grid-column: 1 / -1;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.xp-progress-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.xp-progress-header span:last-child {
+  color: var(--accent-2);
+}
+
+.xp-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);   /* remaining part */
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-2));   /* completed part */
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+}
+
+/* ---- Statistics: Flexbox ---- */
+.progress-statistics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+}
+
+.progress-statistics h3 {
+  padding-right: 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statistic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statistic > i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(45, 212, 191, 0.12);
+  font-size: 1.2rem;
+}
+
+/* ---- Kanban board: Grid with 3 columns ---- */
+.kanban-intro h3 {
+  font-size: 1.6rem;
+}
+
+.kanban-intro p {
+  margin-bottom: 20px;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.kanban-column {
+  overflow: hidden;
+  --col-color: var(--planned-color);
+  border-top: 4px solid var(--col-color);
+}
+
+.kanban-progress { --col-color: var(--doing-color); }
+.kanban-completed { --col-color: var(--done-color); }
+
+.kanban-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.kanban-header h3 {
+  font-size: 1.1rem;
+  color: var(--col-color);
+}
+
+.kanban-count {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Skill card: icon | name + status | XP */
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--background-color);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--col-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.skill-card-icon {
+  font-size: 1.4rem;
+  color: var(--col-color);
+}
+
+.skill-card-body {
+  flex: 1;   /* takes the free space, pushes XP to the right */
+}
+
+.skill-card h4 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.skill-status {
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--col-color);
+  border: 1px solid var(--col-color);
+}
+
+.skill-xp {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--col-color);
+}
+
+/* ---- Mobile / tablet ---- */
+@media (max-width: 991px) {
+  .progress-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-profile {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575px) {
+  .section-title h2 {
+    font-size: 2rem;   /* long titles like "SKILL PROGRESS" fit on phones */
+    letter-spacing: 0.03em;
+  }
+
+  .progress-stat-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-statistics h3 {
+    width: 100%;
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+/* =========================================================
+   LW10 complementary 1 - animated gradient in Services
+   ========================================================= */
+.services {
+  background: linear-gradient(120deg, #101a20, #0e2f40, #0f2f2c, #1a1f3a, #101a20);
+  background-size: 400% 400%;   /* gradient is bigger than the section... */
+  animation: gradientMove 18s ease-in-out infinite;   /* ...and we move it */
+}
+
+@keyframes gradientMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================================
+   LW10 complementary 2 - animated CSS shapes in About
+   ========================================================= */
+.about {
+  position: relative;   /* shapes are positioned inside this section */
+}
+
+.about > .container {
+  position: relative;
+  z-index: 1;   /* content stays above the shapes */
+}
+
+.about-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;   /* shapes never block clicks */
+}
+
+.shape {
+  position: absolute;
+  display: block;
+}
+
+/* Circle: equal width/height + border-radius 50% */
+.shape-circle {
+  width: 90px;
+  height: 90px;
+  top: 8%;
+  left: 3%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent-color));
+  opacity: 0.35;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Triangle: zero size, only borders - one colored, two transparent */
+.shape-triangle {
+  width: 0;
+  height: 0;
+  top: 12%;
+  right: 6%;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 78px solid rgba(19, 135, 193, 0.45);
+  animation: spin 14s linear infinite;
+}
+
+/* Square */
+.shape-square {
+  width: 60px;
+  height: 60px;
+  top: 9%;
+  left: 28%;
+  border-radius: 10px;
+  border: 3px solid rgba(45, 212, 191, 0.5);
+  animation: spin 10s linear infinite reverse, pulse 4s ease-in-out infinite;
+}
+
+/* Ring */
+.shape-ring {
+  width: 130px;
+  height: 130px;
+  bottom: 6%;
+  right: 3%;
+  border-radius: 50%;
+  border: 10px solid rgba(19, 135, 193, 0.25);
+  animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-25px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.25; }
+}
+
+/* Users who turned off animations in the OS get a still page */
+@media (prefers-reduced-motion: reduce) {
+  .services,
+  .shape {
+    animation: none;
+  }
+}
