@@ -787,3 +787,105 @@ main li a:hover {
     animation: none;
   }
 }
+
+/* =========================================================
+   LW11 - Contact form
+   ========================================================= */
+.contact .contact-form .form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--heading-color);
+}
+
+.contact .contact-form .rating-title {
+  font-size: 1.1rem;
+  margin: 8px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact .contact-form .rating-question .form-control {
+  max-width: 160px;
+}
+
+/* Validation states */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #ff6b6b;
+}
+
+.contact .contact-form .form-control.is-valid {
+  border-color: var(--accent-2);
+}
+
+.contact .contact-form .invalid-feedback {
+  color: #ff8a8a;   /* lighter red, readable on the dark background */
+  font-size: 0.85rem;
+}
+
+/* Buttons */
+.contact .contact-form .form-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.contact .contact-form .btn-submit {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  color: #06222e;
+  border: none;
+}
+
+.contact .contact-form .btn-submit:hover {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-color));
+  color: #06222e;
+}
+
+.contact .contact-form .btn-submit:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: not-allowed;
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
+
+.contact .contact-form .btn-clear {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: var(--default-color);
+}
+
+.contact .contact-form .btn-clear:hover {
+  border-color: #ff8a8a;
+  color: #ff8a8a;
+  background: transparent;
+}
+
+/* Result block below the form */
+.contact .form-result {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: rgba(45, 212, 191, 0.08);
+  border-left: 4px solid var(--accent-2);
+}
+
+.contact .form-result h4 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.contact .contact-form .form-result p {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: var(--default-color);
+}
+
+.contact .contact-form .form-result .form-average {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+  color: var(--accent-2);
+}
