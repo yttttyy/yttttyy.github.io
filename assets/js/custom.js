@@ -2,11 +2,9 @@
    custom.js - my own JavaScript (LW11: contact form)
    ========================================================= */
 
-// Wait until the HTML is loaded, then run the code
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("contactForm");
 
-  // The form exists only on contact.html - on other pages do nothing
   if (!form) {
     return;
   }
@@ -16,7 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const result = document.getElementById("formResult");
   const phoneInput = document.getElementById("phone");
 
-  // Labels used when showing the data below the form
   const labels = {
     firstName: "First name",
     lastName: "Last name",
@@ -30,16 +27,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const fieldIds = Object.keys(labels);
 
-  // Fields the user has already typed in or left (errors are shown only for them)
   const touched = new Set();
 
-  /* ---------------------------------------------------------
-     Validation rules: each function returns an error text,
-     or an empty string "" when the value is correct
-     --------------------------------------------------------- */
-  const lettersOnly = /^\p{L}+$/u; // any letter, including Lithuanian ones (ą, č, š...)
-  const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // something@something.xx
-  const phoneFormat = /^\+370 6\d{2} \d{5}$/; // +370 6xx xxxxx
+  const lettersOnly = /^\p{L}+$/u;
+  const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneFormat = /^\+370 6\d{2} \d{5}$/;
 
   function validateName(value) {
     if (value === "") return "This field is required.";
@@ -80,13 +72,11 @@ document.addEventListener("DOMContentLoaded", function () {
     rating3: validateRating,
   };
 
-  // Returns the error text for one field
   function getError(id) {
     const value = document.getElementById(id).value.trim();
     return validators[id](value);
   }
 
-  // Shows or hides the red outline and the message below the field
   function showFieldState(id) {
     const input = document.getElementById(id);
     const errorBox = document.getElementById(id + "-error");
@@ -103,7 +93,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // The submit button is active only when ALL fields are valid
   function updateSubmitButton() {
     const allValid = fieldIds.every(function (id) {
       return getError(id) === "";
@@ -111,20 +100,14 @@ document.addEventListener("DOMContentLoaded", function () {
     submitBtn.disabled = !allValid;
   }
 
-  /* ---------------------------------------------------------
-     Phone formatting: the user types digits only,
-     "+370" and the spaces are added automatically
-     --------------------------------------------------------- */
   function formatPhone(value) {
-    let digits = value.replace(/\D/g, ""); // keep digits only
+    let digits = value.replace(/\D/g, "");
 
-    // "+370" that is already in the field also gives the digits 370 - remove them
     if (digits.startsWith("370")) {
       digits = digits.slice(3);
     }
 
-    digits = digits.slice(0, 8); // 6xx xxxxx = 8 digits maximum
-
+    digits = digits.slice(0, 8);
     if (digits === "") return "";
     if (digits.length <= 3) return "+370 " + digits;
     return "+370 " + digits.slice(0, 3) + " " + digits.slice(3);
@@ -134,9 +117,6 @@ document.addEventListener("DOMContentLoaded", function () {
     phoneInput.value = formatPhone(phoneInput.value);
   });
 
-  /* ---------------------------------------------------------
-     Real-time validation: check a field on every change
-     --------------------------------------------------------- */
   fieldIds.forEach(function (id) {
     const input = document.getElementById(id);
 
@@ -146,22 +126,17 @@ document.addEventListener("DOMContentLoaded", function () {
       updateSubmitButton();
     });
 
-    // When the user leaves a field empty, show "required" too
     input.addEventListener("blur", function () {
       touched.add(id);
       showFieldState(id);
     });
   });
 
-  /* ---------------------------------------------------------
-     Submit: collect data into an object, log it and show it
-     --------------------------------------------------------- */
   form.addEventListener("submit", function (event) {
-    event.preventDefault(); // do not reload the page
+    event.preventDefault();
 
     if (submitBtn.disabled) return;
 
-    // Collect all values into one JavaScript object
     const data = {
       firstName: form.firstName.value.trim(),
       lastName: form.lastName.value.trim(),
@@ -177,8 +152,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const average = (data.rating1 + data.rating2 + data.rating3) / 3;
 
-    // Build the result block. textContent is used (not innerHTML),
-    // so text typed by the user is never run as HTML code.
     result.innerHTML = "";
 
     const title = document.createElement("h4");
@@ -200,20 +173,17 @@ document.addEventListener("DOMContentLoaded", function () {
     result.hidden = false;
   });
 
-  /* ---------------------------------------------------------
-     Clear: return the form to its initial state
-     --------------------------------------------------------- */
   clearBtn.addEventListener("click", function () {
-    form.reset(); // empties all inputs
+    form.reset();
     touched.clear();
 
     fieldIds.forEach(function (id) {
-      showFieldState(id); // removes red / green outlines and messages
+      showFieldState(id);
     });
 
     result.innerHTML = "";
     result.hidden = true;
-    updateSubmitButton(); // disables the submit button again
+    updateSubmitButton();
   });
 
   updateSubmitButton();
@@ -223,7 +193,6 @@ document.addEventListener("DOMContentLoaded", function () {
    LW12 - Skill progress module (progress.html)
    ========================================================= */
 
-// Initial skills (the same as in LW10). Statuses: planned / progress / completed
 const DEFAULT_SKILLS = [
   { id: "mlops", name: "MLOps & Docker", icon: "bi-box-seam", xp: 70, status: "planned" },
   { id: "rl", name: "Reinforcement Learning", icon: "bi-joystick", xp: 80, status: "planned" },
@@ -241,7 +210,6 @@ const STATUS_LABELS = {
   completed: "Completed",
 };
 
-// Level table: minimum XP for every level
 const LEVELS = [
   { level: 1, minXp: 0, rank: "Beginner" },
   { level: 2, minXp: 50, rank: "Trainee" },
@@ -251,9 +219,10 @@ const LEVELS = [
 
 const STORAGE_KEY = "skillStatuses";
 
-/* ---------- Local Storage ---------- */
+/* ---------------------------------------------------------
+   Local Storage
+   --------------------------------------------------------- */
 
-// Saves only what changes: { mlops: "planned", rl: "completed", ... }
 function saveSkills(skills) {
   const statuses = {};
   skills.forEach(function (skill) {
@@ -262,13 +231,10 @@ function saveSkills(skills) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
   } catch (error) {
-    // Storage can be blocked (e.g. private mode) - the module still works
   }
 }
 
-// Returns the skills with saved statuses, or the initial ones if nothing is saved
 function loadSkills() {
-  // Copy the objects, so DEFAULT_SKILLS itself never changes
   const skills = DEFAULT_SKILLS.map(function (skill) {
     return { ...skill };
   });
@@ -277,12 +243,11 @@ function loadSkills() {
   try {
     saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
   } catch (error) {
-    saved = null; // broken data or blocked storage -> use the defaults
+    saved = null;
   }
 
   if (saved) {
     skills.forEach(function (skill) {
-      // Use the saved status only if it is one of the three allowed values
       if (STATUS_LABELS[saved[skill.id]]) {
         skill.status = saved[skill.id];
       }
@@ -291,16 +256,16 @@ function loadSkills() {
   return skills;
 }
 
-/* ---------- Calculations ---------- */
+/* ---------------------------------------------------------
+   Calculations
+   --------------------------------------------------------- */
 
-// Sum of XP of the completed skills only
 function calculateTotalXp(skills) {
   return skills
     .filter(function (skill) { return skill.status === "completed"; })
     .reduce(function (sum, skill) { return sum + skill.xp; }, 0);
 }
 
-// Finds the level, rank and progress to the next level for the given XP
 function getLevelInfo(xp) {
   let index = 0;
   for (let i = 0; i < LEVELS.length; i++) {
@@ -310,20 +275,20 @@ function getLevelInfo(xp) {
   }
 
   const current = LEVELS[index];
-  const next = LEVELS[index + 1]; // undefined at Level 4
+  const next = LEVELS[index + 1];
 
   if (!next) {
     return { level: current.level, rank: current.rank, next: null, percent: 100 };
   }
 
-  // Progress inside the current level, e.g. 100 XP -> (100-50)/(150-50) = 50%
   const percent = Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100);
   return { level: current.level, rank: current.rank, next: next, percent: percent };
 }
 
-/* ---------- Rendering ---------- */
+/* ---------------------------------------------------------
+   Rendering
+   --------------------------------------------------------- */
 
-// Creates one skill card element
 function createSkillCard(skill, onStatusChange) {
   const card = document.createElement("article");
   card.className = "skill-card";
@@ -337,7 +302,6 @@ function createSkillCard(skill, onStatusChange) {
   const title = document.createElement("h4");
   title.textContent = skill.name;
 
-  // Dropdown for changing the status
   const select = document.createElement("select");
   select.className = "skill-status-select";
   select.setAttribute("aria-label", "Status of " + skill.name);
@@ -361,7 +325,6 @@ function createSkillCard(skill, onStatusChange) {
   return card;
 }
 
-// Clears the three columns and puts every card into the column of its status
 function renderSkillCards(skills, onStatusChange) {
   Object.keys(STATUS_LABELS).forEach(function (status) {
     const column = document.getElementById("cards-" + status);
@@ -381,7 +344,6 @@ function renderSkillCards(skills, onStatusChange) {
   });
 }
 
-// Updates total XP, level, rank and the progress bar
 function updateProgressInfo(skills) {
   const totalXp = calculateTotalXp(skills);
   const info = getLevelInfo(totalXp);
@@ -404,7 +366,6 @@ function updateProgressInfo(skills) {
   document.getElementById("xpBar").setAttribute("aria-valuenow", info.percent);
 }
 
-// Updates total skills, completed skills and completion rate
 function updateStatistics(skills) {
   const total = skills.length;
   const completed = skills.filter(function (skill) {
@@ -417,17 +378,17 @@ function updateStatistics(skills) {
   document.getElementById("statRate").textContent = rate + "%";
 }
 
-/* ---------- Start ---------- */
+/* ---------------------------------------------------------
+   Start
+   --------------------------------------------------------- */
 
 document.addEventListener("DOMContentLoaded", function () {
-  // The module exists only on progress.html
   if (!document.getElementById("cards-planned")) {
     return;
   }
 
   const skills = loadSkills();
 
-  // Called when a status is changed in a card dropdown
   function changeStatus(id, newStatus) {
     const skill = skills.find(function (item) { return item.id === id; });
     skill.status = newStatus;
@@ -435,7 +396,6 @@ document.addEventListener("DOMContentLoaded", function () {
     renderModule();
   }
 
-  // Redraws everything that depends on the statuses
   function renderModule() {
     renderSkillCards(skills, changeStatus);
     updateProgressInfo(skills);

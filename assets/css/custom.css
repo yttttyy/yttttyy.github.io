@@ -3,16 +3,14 @@
    Loaded AFTER main.css, so rules here override the template.
    ========================================================= */
 
-/* Fonts from Google Fonts: Space Grotesk for headings, Inter for text */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
 
-/* Extra colors used below (the template accent stays #1387c1) */
 :root {
   --default-font: "Inter", system-ui, sans-serif;
   --heading-font: "Space Grotesk", sans-serif;
   --nav-font: "Space Grotesk", sans-serif;
-  --accent-2: #2dd4bf;   /* teal, second accent color */
-  --muted-color: #b9cdd8; /* light gray-blue text, readable on the dark background */
+  --accent-2: #2dd4bf;
+  --muted-color: #b9cdd8;
 }
 
 /* ---------------------------------------------------------
@@ -31,7 +29,6 @@ h4 { font-size: 1.2rem; color: #d4f3ff; }
 h5 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
 h6 { font-size: 0.9rem; color: var(--accent-2); }
 
-/* Section titles ("About", "Resume", ...) with a gradient underline */
 .section-title h2 {
   font-size: 3rem;
   font-weight: 700;
@@ -43,7 +40,6 @@ h6 { font-size: 0.9rem; color: var(--accent-2); }
   border-image: linear-gradient(90deg, var(--accent-color), var(--accent-2)) 1;
 }
 
-/* Highlighted name on the Home page uses a gradient text color */
 .hero .hero-content h1 .highlight {
   background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
   -webkit-background-clip: text;
@@ -74,7 +70,6 @@ p {
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-/* Filled button: gradient background */
 .hero .hero-actions .btn.btn-primary,
 .portfolio .btn-primary,
 .about .intro-content .cta-group .btn-ghost {
@@ -92,7 +87,6 @@ p {
   box-shadow: 0 8px 20px rgba(45, 212, 191, 0.35);
 }
 
-/* Outline button: teal border, fills on hover */
 .hero .hero-actions .btn.btn-outline {
   border: 2px solid var(--accent-2);
   color: var(--accent-2);
@@ -104,7 +98,6 @@ p {
   transform: translateY(-3px);
 }
 
-/* :active - button is "pressed" while the mouse button is held */
 .btn:active,
 .hero .hero-actions .btn:active,
 .portfolio .btn-primary:active,
@@ -113,7 +106,6 @@ p {
   box-shadow: none;
 }
 
-/* Links inside text: teal with an underline that appears on hover */
 a {
   color: var(--accent-2);
 }
@@ -142,7 +134,6 @@ main li a:hover {
    4. Spacing and content blocks: About, Resume, Portfolio
    --------------------------------------------------------- */
 
-/* About: intro text in a card */
 .about .intro-content {
   background: var(--surface-color);
   padding: 40px;
@@ -165,7 +156,6 @@ main li a:hover {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
-/* Resume: every education / experience entry is a card */
 .resume .resume-item {
   margin-bottom: 4rem;
 }
@@ -190,7 +180,6 @@ main li a:hover {
   border-color: var(--accent-2);
 }
 
-/* Portfolio: more space between cards and a colored border */
 .portfolio .portfolio-filters {
   margin-bottom: 40px;
 }
@@ -219,7 +208,6 @@ main li a:hover {
    5. Two selected components
    --------------------------------------------------------- */
 
-/* Component 1: navigation bar (header) */
 .header {
   background: rgba(11, 20, 25, 0.85);
   backdrop-filter: blur(10px);
@@ -235,7 +223,7 @@ main li a:hover {
   }
 
   .navmenu>ul>li>a:before {
-    display: none; /* hide the template's thin underline */
+    display: none;
   }
 
   .navmenu li:hover>a,
@@ -246,7 +234,6 @@ main li a:hover {
   }
 }
 
-/* Component 2: "back to top" button */
 .scroll-top {
   width: 52px;
   height: 52px;
@@ -274,7 +261,6 @@ main li a:hover {
    Complementary task: lists and table from LW8 (Services)
    --------------------------------------------------------- */
 
-/* Unordered list: custom marker drawn with ::before */
 .services .services-extra ul {
   list-style: none;
   padding-left: 0;
@@ -297,7 +283,6 @@ main li a:hover {
   transform: rotate(45deg);
 }
 
-/* Ordered list: numbers made with a CSS counter */
 .services .services-extra ol {
   list-style: none;
   padding-left: 0;
@@ -327,7 +312,6 @@ main li a:hover {
   justify-content: center;
 }
 
-/* Nested list (inside the ordered list): smaller, italic, with a dash marker */
 .services .services-extra ol ul {
   margin-top: 10px;
   padding: 10px 16px;
@@ -356,7 +340,6 @@ main li a:hover {
   font-weight: 700;
 }
 
-/* Table */
 .services .services-table th,
 .services .services-table td {
   padding: 16px 20px;
@@ -372,12 +355,10 @@ main li a:hover {
   letter-spacing: 0.08em;
 }
 
-/* Zebra rows */
 .services .services-table tbody tr:nth-child(even) {
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* Row hover */
 .services .services-table tbody tr {
   transition: background 0.2s ease;
 }
@@ -394,9 +375,9 @@ main li a:hover {
    LW10 - Skill progress module (progress.html)
    ========================================================= */
 .progress-module {
-  --planned-color: #94a3b8;   /* gray-blue */
-  --doing-color: #38bdf8;     /* light blue */
-  --done-color: #2dd4bf;      /* teal */
+  --planned-color: #94a3b8;
+  --doing-color: #38bdf8;
+  --done-color: #2dd4bf;
 }
 
 .progress-module h3 {
@@ -416,7 +397,6 @@ main li a:hover {
   color: var(--heading-color);
 }
 
-/* Shared card look for the three blocks */
 .progress-overview,
 .progress-statistics,
 .kanban-column {
@@ -426,10 +406,9 @@ main li a:hover {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
-/* ---- XP, level and rank: Grid ---- */
 .progress-overview {
   display: grid;
-  grid-template-columns: 1fr 3fr;   /* profile | three tiles */
+  grid-template-columns: 1fr 3fr;
   gap: 20px;
   padding: 24px;
   margin-bottom: 24px;
@@ -483,7 +462,6 @@ main li a:hover {
   color: var(--accent-2);
 }
 
-/* XP progress bar takes the full width of the grid */
 .xp-progress {
   grid-column: 1 / -1;
   padding: 18px 20px;
@@ -506,18 +484,17 @@ main li a:hover {
 .xp-bar {
   height: 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);   /* remaining part */
+  background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
 .xp-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-color), var(--accent-2));   /* completed part */
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
   box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
 }
 
-/* ---- Statistics: Flexbox ---- */
 .progress-statistics {
   display: flex;
   align-items: center;
@@ -549,7 +526,6 @@ main li a:hover {
   font-size: 1.2rem;
 }
 
-/* ---- Kanban board: Grid with 3 columns ---- */
 .kanban-intro h3 {
   font-size: 1.6rem;
 }
@@ -601,7 +577,6 @@ main li a:hover {
   padding: 16px;
 }
 
-/* Skill card: icon | name + status | XP */
 .skill-card {
   display: flex;
   align-items: center;
@@ -625,7 +600,7 @@ main li a:hover {
 }
 
 .skill-card-body {
-  flex: 1;   /* takes the free space, pushes XP to the right */
+  flex: 1;
 }
 
 .skill-card h4 {
@@ -640,7 +615,6 @@ main li a:hover {
   color: var(--col-color);
 }
 
-/* ---- Mobile / tablet ---- */
 @media (max-width: 991px) {
   .progress-overview {
     grid-template-columns: 1fr;
@@ -658,7 +632,7 @@ main li a:hover {
 
 @media (max-width: 575px) {
   .section-title h2 {
-    font-size: 2rem;   /* long titles like "SKILL PROGRESS" fit on phones */
+    font-size: 2rem;
     letter-spacing: 0.03em;
   }
 
@@ -678,8 +652,8 @@ main li a:hover {
    ========================================================= */
 .services {
   background: linear-gradient(120deg, #101a20, #0e2f40, #0f2f2c, #1a1f3a, #101a20);
-  background-size: 400% 400%;   /* gradient is bigger than the section... */
-  animation: gradientMove 18s ease-in-out infinite;   /* ...and we move it */
+  background-size: 400% 400%;
+  animation: gradientMove 18s ease-in-out infinite;
 }
 
 @keyframes gradientMove {
@@ -692,18 +666,18 @@ main li a:hover {
    LW10 complementary 2 - animated CSS shapes in About
    ========================================================= */
 .about {
-  position: relative;   /* shapes are positioned inside this section */
+  position: relative;
 }
 
 .about > .container {
   position: relative;
-  z-index: 1;   /* content stays above the shapes */
+  z-index: 1;
 }
 
 .about-shapes {
   position: absolute;
   inset: 0;
-  pointer-events: none;   /* shapes never block clicks */
+  pointer-events: none;
 }
 
 .shape {
@@ -711,7 +685,6 @@ main li a:hover {
   display: block;
 }
 
-/* Circle: equal width/height + border-radius 50% */
 .shape-circle {
   width: 90px;
   height: 90px;
@@ -723,7 +696,6 @@ main li a:hover {
   animation: float 6s ease-in-out infinite;
 }
 
-/* Triangle: zero size, only borders - one colored, two transparent */
 .shape-triangle {
   width: 0;
   height: 0;
@@ -735,7 +707,6 @@ main li a:hover {
   animation: spin 14s linear infinite;
 }
 
-/* Square */
 .shape-square {
   width: 60px;
   height: 60px;
@@ -746,7 +717,6 @@ main li a:hover {
   animation: spin 10s linear infinite reverse, pulse 4s ease-in-out infinite;
 }
 
-/* Ring */
 .shape-ring {
   width: 130px;
   height: 130px;
@@ -772,7 +742,6 @@ main li a:hover {
   50%      { scale: 1.25; }
 }
 
-/* Users who turned off animations in the OS get a still page */
 @media (prefers-reduced-motion: reduce) {
   .services,
   .shape {
@@ -801,7 +770,6 @@ main li a:hover {
   max-width: 160px;
 }
 
-/* Validation states */
 .contact .contact-form .form-control.is-invalid {
   border-color: #ff6b6b;
 }
@@ -811,11 +779,10 @@ main li a:hover {
 }
 
 .contact .contact-form .invalid-feedback {
-  color: #ff8a8a;   /* lighter red, readable on the dark background */
+  color: #ff8a8a;
   font-size: 0.85rem;
 }
 
-/* Buttons */
 .contact .contact-form .form-buttons {
   display: flex;
   gap: 14px;
@@ -854,7 +821,6 @@ main li a:hover {
   background: transparent;
 }
 
-/* Result block below the form */
 .contact .form-result {
   margin-top: 28px;
   padding: 20px 24px;
@@ -893,9 +859,9 @@ main li a:hover {
   color: var(--col-color);
   background-color: transparent;
   cursor: pointer;
-  appearance: none;   /* hide the default arrow... */
+  appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-    linear-gradient(135deg, currentColor 50%, transparent 50%);   /* ...and draw our own */
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position: right 13px center, right 8px center;
   background-size: 5px 5px;
   background-repeat: no-repeat;
@@ -906,12 +872,11 @@ main li a:hover {
   outline-offset: 2px;
 }
 
-/* Options list uses a dark background so the text stays readable */
 .skill-status-select option {
   background: var(--surface-color);
   color: var(--default-color);
 }
 
 .xp-bar-fill {
-  transition: width 0.5s ease;   /* the bar grows smoothly when XP changes */
+  transition: width 0.5s ease;
 }
